@@ -110,8 +110,6 @@ export default function Home() {
         headings: analysis.headings,
         images: mergedImages,
         links: analysis.links,
-        productLinks: analysis.productLinks,
-        driveLinks: analysis.driveLinks,
       };
       const recomputed = runQualityChecks(nextArticle);
       // Carry forward the AI checks from the initial parse — we don't re-run
@@ -399,8 +397,6 @@ export default function Home() {
               <div ref={assetPanelRef}>
                 <AssetPanel
                   images={displayArticle.images}
-                  productLinks={displayArticle.productLinks}
-                  allLinks={displayArticle.links}
                   flashImageId={flashImageAnchor}
                   onRemoveImage={handleRemoveImage}
                   onLocateImage={handleLocateImage}

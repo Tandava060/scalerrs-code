@@ -5,10 +5,8 @@ import {
   CheckCircle2Icon,
   ExternalLinkIcon,
   ImageIcon,
-  LinkIcon,
   OctagonXIcon,
   PencilIcon,
-  ShoppingBagIcon,
   Trash2Icon,
   XIcon,
   ZoomInIcon,
@@ -16,12 +14,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import type { ArticleImage, ArticleLink } from "@/lib/types";
+import type { ArticleImage } from "@/lib/types";
 
 type Props = {
   images: ArticleImage[];
-  productLinks: ArticleLink[];
-  allLinks: ArticleLink[];
   /** Highlight this image briefly (driven by click-to-jump from quality checks). */
   flashImageId?: string | null;
   /** Remove the image's <img> from the cleanHtml. */
@@ -34,8 +30,6 @@ type Props = {
 
 export function AssetPanel({
   images,
-  productLinks,
-  allLinks,
   flashImageId,
   onRemoveImage,
   onLocateImage,
@@ -44,7 +38,7 @@ export function AssetPanel({
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4">
       <h2 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
-        Assets & links
+        Images
       </h2>
 
       <div>
@@ -66,38 +60,6 @@ export function AssetPanel({
                 onLocate={() => onLocateImage(image)}
                 onChangeUrl={(url) => onChangeImageUrl(image, url)}
               />
-            ))}
-          </ul>
-        )}
-      </div>
-
-      <div>
-        <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold">
-          <ShoppingBagIcon className="size-4" />
-          Product links ({productLinks.length})
-        </h3>
-        {productLinks.length === 0 ? (
-          <EmptyHint>No product links detected.</EmptyHint>
-        ) : (
-          <ul className="flex flex-col gap-1.5">
-            {productLinks.map((link, idx) => (
-              <LinkRow key={`${link.href}-${idx}`} link={link} />
-            ))}
-          </ul>
-        )}
-      </div>
-
-      <div>
-        <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold">
-          <LinkIcon className="size-4" />
-          All external links ({allLinks.length})
-        </h3>
-        {allLinks.length === 0 ? (
-          <EmptyHint>No external links.</EmptyHint>
-        ) : (
-          <ul className="flex max-h-64 flex-col gap-1.5 overflow-y-auto pr-1">
-            {allLinks.map((link, idx) => (
-              <LinkRow key={`${link.href}-${idx}-all`} link={link} dim />
             ))}
           </ul>
         )}
@@ -289,36 +251,6 @@ function isHttpUrl(value: string): boolean {
   } catch {
     return false;
   }
-}
-
-function LinkRow({ link, dim }: { link: ArticleLink; dim?: boolean }) {
-  return (
-    <li
-      className={cn(
-        "flex items-center justify-between gap-2 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs",
-        dim && "border-transparent bg-transparent"
-      )}
-    >
-      <div className="min-w-0">
-        {link.text && (
-          <p className="truncate font-medium text-foreground/90">{link.text}</p>
-        )}
-        <a
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block truncate text-[11px] text-muted-foreground hover:text-primary hover:underline"
-        >
-          {link.href}
-        </a>
-      </div>
-      {link.isProductLink && (
-        <span className="shrink-0 rounded-full bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 ring-1 ring-emerald-500/20 dark:text-emerald-300">
-          Product
-        </span>
-      )}
-    </li>
-  );
 }
 
 function StatusBadge({

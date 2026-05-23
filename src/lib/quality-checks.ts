@@ -12,8 +12,6 @@ import type {
 export type QualityRules = {
   minImages: number;
   maxImages: number;
-  minProductLinks: number;
-  maxProductLinks: number;
   minWords: number;
   minHeadings: number;
 };
@@ -21,8 +19,6 @@ export type QualityRules = {
 export const DEFAULT_RULES: QualityRules = {
   minImages: 3,
   maxImages: 15,
-  minProductLinks: 2,
-  maxProductLinks: 10,
   minWords: 500,
   minHeadings: 3,
 };
@@ -165,36 +161,7 @@ export function runQualityChecks(
     }
   }
 
-  // 4. Product link count
-  const productCount = article.productLinks.length;
-  if (productCount < rules.minProductLinks) {
-    checks.push({
-      id: "product-links",
-      label: "Product links",
-      severity: "fail",
-      message: `Only ${productCount} product link${productCount === 1 ? "" : "s"}. Needs at least ${rules.minProductLinks}.`,
-      detail: "Add more product callouts to support the article's commercial intent.",
-      anchor: { kind: "preview-bottom" },
-    });
-  } else if (productCount > rules.maxProductLinks) {
-    checks.push({
-      id: "product-links",
-      label: "Product links",
-      severity: "warn",
-      message: `${productCount} product links, more than the recommended ${rules.maxProductLinks}.`,
-      detail: "Too many product links can come across as spammy.",
-      anchor: { kind: "preview-top" },
-    });
-  } else {
-    checks.push({
-      id: "product-links",
-      label: "Product links",
-      severity: "pass",
-      message: `${productCount} product links, within range.`,
-    });
-  }
-
-  // 5. Word count
+  // 4. Word count
   if (article.wordCount < rules.minWords) {
     checks.push({
       id: "word-count",
@@ -213,7 +180,7 @@ export function runQualityChecks(
     });
   }
 
-  // 6. Heading structure (H1 count)
+  // 6. Heading structure 
   const h1s = article.headings.filter((h) => h.level === 1);
   const total = article.headings.length;
   if (total < rules.minHeadings) {

@@ -11,7 +11,6 @@ export type ArticleImage = {
 export type ArticleLink = {
   href: string;
   text: string;
-  isProductLink: boolean;
   isExternal: boolean;
 };
 
@@ -28,9 +27,8 @@ export type ParsedArticle = {
   wordCount: number;
   headings: ArticleHeading[];
   images: ArticleImage[];
+  /** All external <a> hrefs in the body. Used by the link-reachability probe. */
   links: ArticleLink[];
-  productLinks: ArticleLink[];
-  driveLinks: ArticleLink[];
 };
 
 export type QualityCheckSeverity = "pass" | "warn" | "fail";

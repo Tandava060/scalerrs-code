@@ -61,24 +61,6 @@ function unwrapGoogleRedirect(href: string): string {
   }
 }
 
-function isProductLink(href: string): boolean {
-  try {
-    const url = new URL(href);
-    return /\/products?\//.test(url.pathname) || /\/collections\//.test(url.pathname);
-  } catch {
-    return false;
-  }
-}
-
-function isDriveLink(href: string): boolean {
-  try {
-    const url = new URL(href);
-    return url.hostname.endsWith("drive.google.com") || url.hostname.endsWith("docs.google.com");
-  } catch {
-    return false;
-  }
-}
-
 function isExternal(href: string): boolean {
   try {
     const url = new URL(href);
@@ -204,7 +186,6 @@ function extractLinks(root: HTMLElement): ArticleLink[] {
     out.push({
       href,
       text,
-      isProductLink: isProductLink(href),
       isExternal: true,
     });
   }
@@ -290,8 +271,6 @@ export function applyAltTagPattern(html: string): string {
 export type ArticleAnalysis = {
   images: ArticleImage[];
   links: ArticleLink[];
-  productLinks: ArticleLink[];
-  driveLinks: ArticleLink[];
   headings: ArticleHeading[];
   plainText: string;
   wordCount: number;
@@ -316,15 +295,7 @@ export function analyzeArticleHtml(rawHtml: string): ArticleAnalysis {
   const plainText = body.text.replace(/\s+/g, " ").trim();
   const wordCount = plainText ? plainText.split(/\s+/).length : 0;
 
-  return {
-    images,
-    links,
-    headings,
-    plainText,
-    wordCount,
-    productLinks: links.filter((l) => l.isProductLink),
-    driveLinks: links.filter((l) => isDriveLink(l.href)),
-  };
+  return { images, links, headings, plainText, wordCount };
 }
 
 export type ParseGoogleDocResult = {
@@ -406,8 +377,6 @@ function buildCarbonCopyFromSource(opts: {
       headings: [],
       images: [],
       links: [],
-      productLinks: [],
-      driveLinks: [],
     };
     return {
       article: empty,
@@ -512,8 +481,6 @@ function buildCarbonCopyFromSource(opts: {
     headings,
     images,
     links,
-    productLinks: links.filter((l) => l.isProductLink),
-    driveLinks: links.filter((l) => isDriveLink(l.href)),
   };
 
   return { article, seed };

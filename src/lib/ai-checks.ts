@@ -32,6 +32,7 @@ Topics to check (only report on ones that are genuinely an issue or genuinely st
 - CTA: is there a clear call to action? is it placed well?
 - Original value: does it say anything new or just rehash competitors?
 - Trust signals: does it cite expertise / customer voices / specifics?
+- Formating
 
 For each finding return:
 - id: kebab-case slug
@@ -70,7 +71,7 @@ export async function runAIQualityChecks(
   }).withStructuredOutput(AIResponseSchema, { name: "editorial_checks" });
 
   // Token budget — body is the most useful signal but we cap it
-  const body = article.plainText.slice(0, 6000);
+  const body = article.plainText;
   const headings = article.headings
     .map((h) => `${"#".repeat(h.level)} ${h.text}`)
     .join("\n");
@@ -82,7 +83,7 @@ Meta description: ${meta.metaDescription}
 Outline:
 ${headings || "(no headings detected)"}
 
-Body (truncated to ~6k chars):
+Body:
 ${body}`;
 
   try {

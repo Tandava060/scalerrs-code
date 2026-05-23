@@ -31,7 +31,7 @@ OPENAI_MODEL=gpt-5.4   # optional override (e.g. gpt-5.4-mini for cheaper runs)
 | Build a styled carbon-copy `cleanHtml`: scope all the doc's CSS to `.article-doc-render`, in-place transform the body (strip meta-seed paragraphs, unwrap Google redirect URLs, convert Drive file links to `<img>` tags with anchor ids, fold "Alt tag: …" patterns) | `src/lib/parser.ts:buildCarbonCopyFromSource` |
 | Probe every Drive image via the public thumbnail endpoint | `src/lib/parser.ts:probeImageAccess` |
 | HEAD-probe every external link (with GET fallback) for reachability | `src/lib/parser.ts:probeLinkReachability` |
-| Run 10 deterministic quality checks | `src/lib/quality-checks.ts` |
+| Run 9 deterministic quality checks | `src/lib/quality-checks.ts` |
 | Extract meta (3 paths: writer's "Meta Title:" lines, GPT-5.4, heuristic fallback) | `src/lib/openai.ts` |
 | Run AI editorial checks via LangChain `ChatOpenAI` + Zod | `src/lib/ai-checks.ts` |
 | Single-page dashboard with live edit + recheck + quick-fix buttons | `src/app/page.tsx` + `src/components/*` |
@@ -39,12 +39,11 @@ OPENAI_MODEL=gpt-5.4   # optional override (e.g. gpt-5.4-mini for cheaper runs)
 
 ## Quality checks
 
-10 deterministic rules over a `pass / warn / fail` scale:
+9 deterministic rules over a `pass / warn / fail` scale:
 
 - **image-count**: < 3 or > 15 images
 - **image-hosting**: non-Drive images (lost asset ownership)
 - **image-access**: per-image fail row when a Drive file isn't publicly shared
-- **product-links**: < 2 or > 10 product links
 - **word-count**: < 500 words
 - **headings**: must be exactly one H1
 - **heading-hierarchy**: H1 after H2, or level skips (H2 → H4)
@@ -97,7 +96,7 @@ src/
 │   └── ui/                       # shadcn primitives
 └── lib/
     ├── parser.ts                 # Doc fetch + DOM walk + carbon-copy + probes
-    ├── quality-checks.ts         # 10 deterministic rules + report builder
+    ├── quality-checks.ts         # 9 deterministic rules + report builder
     ├── ai-checks.ts              # GPT-5.4 editorial checks via LangChain
     ├── openai.ts                 # Meta extraction (extracted / openai / heuristic)
     ├── utils.ts                  # cn() classnames helper
